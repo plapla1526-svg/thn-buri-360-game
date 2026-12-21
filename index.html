@@ -448,12 +448,17 @@
     let activeStation = 0;
     let score = 0;
     let completed = [];
-    let attempts = [];
+    let attempts = stations.map(() => 0);
     let viewer;
     let started = false;
+    let advanceTimer = null;
 
     const el = (id) => document.getElementById(id);
     const loadProgress = () => {
+      completed = [];
+      attempts = stations.map(() => 0);
+      score = 0;
+      activeStation = 0;
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (saved && Array.isArray(saved.completed) && Array.isArray(saved.attempts)) {
@@ -514,6 +519,9 @@
       el("feedback").textContent = "";
       el("feedback").className = "feedback";
       el("next-station").disabled = !completed.includes(activeStation);
+      el("next-station").textContent = activeStation === stations.length - 1
+        ? "ดูผลคะแนน →"
+        : "สถานีถัดไป →";
       const answers = el("answers");
       answers.replaceChildren();
       station.answers.forEach((answer, i) => {
@@ -534,6 +542,10 @@
     }
 
     function selectStation(index) {
+      if (advanceTimer !== null) {
+        window.clearTimeout(advanceTimer);
+        advanceTimer = null;
+      }
       activeStation = index;
       saveProgress();
       if (viewer) viewer.setPanorama(stations[index].image);
@@ -545,17 +557,28 @@
       const answerButtons = [...el("answers").children];
       attempts[activeStation] += 1;
       if (index === station.correct) {
+        const answeredStation = activeStation;
+        const nextStation = answeredStation + 1;
         const points = attempts[activeStation] === 1 ? 10 : 5;
         score += points;
         completed.push(activeStation);
         completed = [...new Set(completed)];
         selectedButton.classList.add("correct");
         el("feedback").textContent = `ถูกต้อง! +${points} คะแนน — ${station.explain}`;
+        el("feedback").textContent += nextStation < stations.length
+          ? ` กำลังไป${stations[nextStation].name}ใน 3 วินาที`
+          : " กำลังสรุปผลใน 3 วินาที";
         el("feedback").classList.add("good");
         answerButtons.forEach((button) => { button.disabled = true; });
         el("next-station").disabled = false;
         saveProgress();
         renderStationList();
+        advanceTimer = window.setTimeout(() => {
+          advanceTimer = null;
+          if (activeStation !== answeredStation) return;
+          if (nextStation < stations.length) selectStation(nextStation);
+          else finishGame();
+        }, 3000);
       } else {
         selectedButton.classList.add("incorrect");
         selectedButton.disabled = true;
@@ -566,6 +589,10 @@
     }
 
     function finishGame() {
+      if (advanceTimer !== null) {
+        window.clearTimeout(advanceTimer);
+        advanceTimer = null;
+      }
       el("final-score").textContent = String(score);
       el("final-message").textContent = score >= 50
         ? "ยอดเยี่ยม! คุณเป็นนักสำรวจประวัติศาสตร์ธนบุรีระดับปรมาจารย์"

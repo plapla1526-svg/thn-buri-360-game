@@ -103,6 +103,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      pointer-events: none;
     }
     .scene-hotspot {
       position: absolute;
@@ -121,6 +122,31 @@
       box-shadow: 0 0 0 5px rgba(212, 160, 23, .2);
       animation: hotspot-pulse 2s infinite;
     }
+    .scene-hotspot[hidden] { display: none; }
+    .pnlm-hotspot.custom-hotspot {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+    }
+    .custom-hotspot-button {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 2px solid var(--gold-light);
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--paper);
+      font: 700 16px Tahoma, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 0 0 5px rgba(212, 160, 23, .35), 0 4px 12px #0008;
+      animation: hotspot-pulse 2s infinite;
+    }
+    .custom-hotspot-button:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
     .scene-hotspot-mark {
       display: grid;
       width: 30px;
@@ -453,7 +479,7 @@
   <main>
     <div id="viewer" role="img" aria-label="ภาพประกอบสถานที่ประวัติศาสตร์ ลากเพื่อหมุนมุมมอง"></div>
     <div class="viewer-shade" aria-hidden="true"></div>
-    <button class="scene-hotspot" id="scene-hotspot" type="button" aria-label="เปิดข้อมูลเพิ่มเติมของสถานที่นี้">
+    <button class="scene-hotspot" id="scene-hotspot" type="button" aria-label="เปิดข้อมูลเพิ่มเติมของสถานที่นี้" hidden>
       <span class="scene-hotspot-mark" aria-hidden="true">i</span>
       <span class="scene-hotspot-label">ข้อมูลจุดนี้</span>
     </button>
@@ -610,6 +636,7 @@
         id: "palace",
         name: "พระราชวังเดิม",
         image: "./assets/palace.svg",
+        hotspot: { pitch: -6, yaw: 0 },
         fact: "พระราชวังกรุงธนบุรีตั้งอยู่ริมแม่น้ำเจ้าพระยาฝั่งตะวันตก ใกล้ป้อมวิไชยประสิทธิ์",
         importance: "เป็นศูนย์กลางการปกครองและที่ประทับของสมเด็จพระเจ้าตากสินมหาราช ในช่วงที่กรุงธนบุรีเป็นราชธานีระหว่าง พ.ศ. 2310–2325",
         question: "เหตุใดทำเลริมแม่น้ำจึงเหมาะกับการตั้งราชธานีในยุคนั้น?",
@@ -622,6 +649,7 @@
         id: "fort",
         name: "ป้อมวิไชยประสิทธิ์",
         image: "./assets/fort.svg",
+        hotspot: { pitch: -5, yaw: 2 },
         fact: "ป้อมวิไชยประสิทธิ์ตั้งอยู่บริเวณปากแม่น้ำเจ้าพระยาฝั่งธนบุรี เป็นจุดยุทธศาสตร์ที่มองเห็นเส้นทางเรือ",
         importance: "ป้อมและแนวป้องกันริมน้ำมีส่วนช่วยรักษาความปลอดภัยของราชธานี และเฝ้าระวังการเดินเรือเข้าออก",
         question: "ป้อมที่ตั้งใกล้แม่น้ำช่วยกรุงธนบุรีได้อย่างไร?",
@@ -634,6 +662,7 @@
         id: "watarun",
         name: "วัดอรุณราชวราราม",
         image: "./assets/watarun.svg",
+        hotspot: { pitch: -8, yaw: -4 },
         fact: "วัดอรุณราชวราราม หรือวัดแจ้ง ตั้งอยู่ริมแม่น้ำเจ้าพระยาฝั่งธนบุรี เป็นพระอารามสำคัญในสมัยกรุงธนบุรี",
         importance: "วัดและพระพุทธศาสนามีบทบาทต่อการฟื้นฟูบ้านเมืองและเป็นศูนย์รวมจิตใจของผู้คนหลังสงคราม",
         question: "การฟื้นฟูวัดและพระพุทธศาสนามีความสำคัญต่อบ้านเมืองอย่างไร?",
@@ -646,6 +675,7 @@
         id: "trade",
         name: "ชุมชนและการค้าทางน้ำ",
         image: "./assets/trade.svg",
+        hotspot: { pitch: -10, yaw: -2 },
         fact: "แม่น้ำและคลองเชื่อมโยงชุมชน ท่าเรือ และตลาด ผู้คนใช้เรือเดินทางและแลกเปลี่ยนสินค้า",
         importance: "การค้าทางน้ำสนับสนุนการกระจายสินค้าและเชื่อมผู้คนหลายกลุ่ม ทำให้เมืองกลับมาคึกคักได้",
         question: "เหตุใดการค้าทางน้ำจึงสำคัญต่อเศรษฐกิจธนบุรี?",
@@ -658,6 +688,7 @@
         id: "economy",
         name: "เศรษฐกิจและการคมนาคม",
         image: "./assets/economy.svg",
+        hotspot: { pitch: -9, yaw: -4 },
         fact: "หลังสงคราม บ้านเมืองต้องเร่งฟื้นฟูการเพาะปลูกและจัดหาอาหารให้ประชาชน",
         importance: "การฟื้นฟูนา สวน และเส้นทางคมนาคมช่วยเพิ่มเสบียงและทำให้ผู้คนกลับมาดำเนินชีวิตได้",
         question: "สิ่งใดช่วยให้ผู้คนมีอาหารและบ้านเมืองฟื้นตัวได้?",
@@ -670,6 +701,7 @@
         id: "foreign",
         name: "ความสัมพันธ์ระหว่างประเทศ",
         image: "./assets/foreign.svg",
+        hotspot: { pitch: -5, yaw: 8 },
         fact: "กรุงธนบุรีติดต่อกับรัฐและผู้คนต่างแดน ทั้งด้านการทูตและการค้า โดยเฉพาะเครือข่ายการค้ากับจีน",
         importance: "การติดต่อภายนอกช่วยฟื้นฟูการค้า จัดหาทรัพยากร และสร้างความสัมพันธ์ระหว่างอาณาจักร",
         question: "ความสัมพันธ์กับต่างประเทศช่วยธนบุรีด้านใด?",
@@ -859,7 +891,8 @@
       saveProgress();
       const fallback = el("viewer").querySelector(".scene-fallback");
       if (fallback) fallback.remove();
-      if (viewer) viewer.setPanorama(stations[index].image);
+      el("scene-hotspot").hidden = Boolean(viewer);
+      if (viewer) viewer.loadScene(stations[index].id);
       else showSceneFallback();
       renderQuestion();
     }
@@ -915,10 +948,10 @@
       el("play-again").focus();
     }
 
-    function openInfo() {
-      const station = stations[activeStation];
+    function openInfo(index = activeStation) {
+      const station = stations[index];
       el("info-title").textContent = station.name;
-      el("info-station-name").textContent = `สถานีที่ ${activeStation + 1} จาก ${stations.length}`;
+      el("info-station-name").textContent = `สถานีที่ ${index + 1} จาก ${stations.length}`;
       el("info-fact").textContent = station.fact;
       el("info-importance").textContent = station.importance;
       el("info-question").textContent = station.discussion;
@@ -1006,7 +1039,7 @@
     el("open-map").addEventListener("click", () => openModal("map-modal"));
     el("open-mission").addEventListener("click", () => openModal("mission-modal"));
     el("open-guide").addEventListener("click", () => openModal("guide-modal"));
-    el("scene-hotspot").addEventListener("click", openInfo);
+    el("scene-hotspot").addEventListener("click", () => openInfo());
     el("write-mission").addEventListener("click", () => {
       closeModal("info-modal");
       openModal("mission-modal");
@@ -1030,27 +1063,68 @@
     loadProgress();
     loadMissionData();
     renderQuestion();
+    function createHotspotElement(hotspotDiv, args) {
+      hotspotDiv.classList.add("custom-hotspot");
+      hotspotDiv.setAttribute("role", "button");
+      hotspotDiv.setAttribute("tabindex", "0");
+      hotspotDiv.setAttribute("aria-label", `เปิดข้อมูล ${stations[args.stationIndex].name}`);
+      const button = document.createElement("span");
+      button.className = "custom-hotspot-button";
+      button.setAttribute("aria-hidden", "true");
+      button.textContent = "i";
+      hotspotDiv.append(button);
+      hotspotDiv.addEventListener("click", () => openInfo(args.stationIndex));
+      hotspotDiv.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openInfo(args.stationIndex);
+        }
+      });
+    }
+
     const startViewer = () => {
       if (!window.pannellum) {
         showSceneFallback();
+        el("scene-hotspot").hidden = false;
         return;
       }
-      viewer = pannellum.viewer("viewer", {
-        type: "equirectangular",
-        panorama: stations[activeStation].image,
-        autoLoad: true,
-        showZoomCtrl: true,
-        showFullscreenCtrl: true,
-        compass: false,
-        yaw: 0,
-        pitch: 0,
-        hfov: 105,
-        haov: 360,
-        vaov: 180
+      const sceneConfigs = {};
+      stations.forEach((station, index) => {
+        sceneConfigs[station.id] = {
+          title: station.name,
+          type: "equirectangular",
+          panorama: station.image,
+          autoLoad: true,
+          hfov: 105,
+          hotSpots: [{
+            pitch: station.hotspot.pitch,
+            yaw: station.hotspot.yaw,
+            createTooltipFunc: createHotspotElement,
+            createTooltipArgs: { stationIndex: index }
+          }]
+        };
       });
+      viewer = pannellum.viewer("viewer", {
+        default: {
+          firstScene: stations[activeStation].id,
+          sceneFadeDuration: 500,
+          showZoomCtrl: true,
+          showFullscreenCtrl: true,
+          compass: false
+        },
+        scenes: sceneConfigs
+      });
+      el("scene-hotspot").hidden = true;
       viewer.on("error", (error) => {
         console.error("โหลดภาพพาโนรามาไม่สำเร็จ จะแสดงภาพประกอบแทน", error);
+        try {
+          viewer.destroy();
+        } catch (destroyError) {
+          console.error("ไม่สามารถปิดตัวแสดงภาพ 360 องศาได้", destroyError);
+        }
+        viewer = null;
         showSceneFallback();
+        el("scene-hotspot").hidden = false;
       });
     };
     if (window.pannellum) startViewer();

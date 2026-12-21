@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20140e">
+  <meta name="description" content="เกมทัวร์เรียนรู้ประวัติศาสตร์อาณาจักรธนบุรีแบบ 360 องศา สำหรับนักเรียนชั้น ม.2">
+  <title>เส้นทางธนบุรี 360° | เกมเรียนรู้ประวัติศาสตร์</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #20140e;
+      --panel: rgba(32, 20, 14, .94);
+      --panel-light: #352319;
+      --gold: #e9bd57;
+      --gold-light: #f7dfa0;
+      --paper: #fff8e9;
+      --muted: #c9bba5;
+      --red: #bd5546;
+      --green: #83bd8c;
+      --line: rgba(233, 189, 87, .35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Sarabun", sans-serif;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+
+    .app-header {
+      position: absolute;
+      z-index: 20;
+      inset: 0 0 auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px clamp(16px, 3vw, 42px);
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(22, 14, 10, .96), rgba(22, 14, 10, .78));
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 23px;
+    }
+    .brand h1 {
+      margin: 0;
+      color: var(--gold-light);
+      font: 600 clamp(16px, 2vw, 22px)/1.25 "Kanit", sans-serif;
+    }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .header-score {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    #viewer {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 70%, rgba(196, 128, 62, .35), transparent 50%),
+        linear-gradient(145deg, #5d4431, #213a42 55%, #172221);
+    }
+    #viewer .pnlm-container { background-color: #211710; }
+    .viewer-shade {
+      position: fixed;
+      z-index: 2;
+      inset: 75px 0 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(19, 13, 9, .55), transparent 55%, rgba(19, 13, 9, .2)),
+                  linear-gradient(0deg, rgba(19, 13, 9, .6), transparent 30%);
+    }
+
+    .scene-label {
+      position: absolute;
+      z-index: 5;
+      top: 96px;
+      left: clamp(16px, 3vw, 42px);
+      max-width: min(440px, calc(100vw - 32px));
+      padding: 14px 18px;
+      border-left: 3px solid var(--gold);
+      background: rgba(26, 17, 12, .73);
+      backdrop-filter: blur(8px);
+    }
+    .scene-label small { color: var(--gold); letter-spacing: .12em; }
+    .scene-label h2 { margin: 4px 0 0; font: 600 clamp(20px, 3vw, 30px)/1.2 "Kanit", sans-serif; }
+    .scene-label p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+
+    .side-panel {
+      position: absolute;
+      z-index: 8;
+      top: 96px;
+      right: clamp(12px, 2.4vw, 34px);
+      width: min(290px, calc(100vw - 24px));
+      max-height: calc(100vh - 116px);
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      box-shadow: 0 16px 50px #0007;
+      backdrop-filter: blur(12px);
+    }
+    .side-heading { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .side-heading h3 { margin: 0; color: var(--gold-light); font: 500 17px "Kanit", sans-serif; }
+    .side-heading span { color: var(--muted); font-size: 12px; }
+    .progress-track { height: 5px; margin: 10px 0 12px; overflow: hidden; border-radius: 5px; background: #ffffff20; }
+    .progress-bar { height: 100%; width: 0; border-radius: inherit; background: var(--gold); transition: width .25s ease; }
+    .station-list { display: grid; gap: 7px; }
+    .station-btn {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 31px 1fr auto;
+      align-items: center;
+      gap: 9px;
+      padding: 9px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: #ffffff08;
+      color: var(--paper);
+      text-align: left;
+      cursor: pointer;
+      transition: background .18s, border-color .18s;
+    }
+    .station-btn:hover { background: #ffffff14; }
+    .station-btn[aria-current="step"] { border-color: var(--gold); background: #e9bd5718; }
+    .station-number {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border: 1px solid #ffffff35;
+      border-radius: 50%;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .station-btn[aria-current="step"] .station-number { border-color: var(--gold); color: var(--gold-light); }
+    .station-btn.is-done .station-number { border-color: var(--green); color: var(--green); }
+    .station-name { font-size: 13px; line-height: 1.25; }
+    .station-status { color: var(--green); font-size: 11px; }
+    .side-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .text-btn {
+      flex: 1;
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .text-btn:hover { color: var(--gold-light); border-color: var(--gold); }
+
+    .learning-card {
+      position: absolute;
+      z-index: 8;
+      left: clamp(12px, 2.4vw, 34px);
+      bottom: 24px;
+      width: min(430px, calc(100vw - 24px));
+      max-height: min(63vh, 570px);
+      overflow: auto;
+      padding: clamp(16px, 2vw, 22px);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--panel);
+      box-shadow: 0 16px 50px #0008;
+      backdrop-filter: blur(12px);
+    }
+    .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .badge { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+    .question-count { color: var(--muted); font-size: 12px; }
+    .learning-card h3 { margin: 9px 0 8px; color: var(--gold-light); font: 500 19px/1.3 "Kanit", sans-serif; }
+    .fact { margin: 0 0 8px; color: #eee1cb; font-size: 14px; line-height: 1.55; }
+    details { margin: 8px 0 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    summary { color: var(--gold-light); cursor: pointer; }
+    .quiz { padding-top: 12px; border-top: 1px solid var(--line); }
+    .quiz h4 { margin: 0 0 9px; font-size: 14px; font-weight: 600; }
+    .answers { display: grid; gap: 7px; }
+    .answer-btn {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #ffffff26;
+      border-radius: 8px;
+      background: #ffffff0a;
+      color: var(--paper);
+      font-size: 13px;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+    }
+    .answer-btn:hover:not(:disabled) { border-color: var(--gold); background: #e9bd5714; }
+    .answer-btn:disabled { cursor: default; opacity: .7; }
+    .answer-btn.correct { border-color: var(--green); background: #83bd8c1c; opacity: 1; }
+    .answer-btn.incorrect { border-color: var(--red); background: #bd55461c; opacity: 1; }
+    .feedback { min-height: 21px; margin: 8px 0 0; font-size: 13px; }
+    .feedback.good { color: var(--green); }
+    .feedback.try-again { color: #f2a89a; }
+    .card-footer { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .next-btn, .primary-btn {
+      min-height: 40px;
+      padding: 8px 15px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .next-btn:disabled { cursor: not-allowed; opacity: .45; }
+    .next-btn:hover:not(:disabled), .primary-btn:hover { background: var(--gold-light); }
+
+    .welcome-screen, .finish-screen {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: linear-gradient(0deg, rgba(22, 14, 10, .94), rgba(22, 14, 10, .72)),
+        radial-gradient(ellipse at 50% 60%, #9a5a2d, #20140e 70%);
+    }
+    .welcome-box, .finish-box {
+      width: min(580px, 100%);
+      padding: clamp(24px, 5vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(31, 20, 14, .85);
+      text-align: center;
+      box-shadow: 0 20px 70px #0008;
+    }
+    .welcome-emblem { color: var(--gold); font-size: 42px; }
+    .welcome-box h2, .finish-box h2 { margin: 10px 0; color: var(--gold-light); font: 600 clamp(25px, 5vw, 38px)/1.15 "Kanit", sans-serif; }
+    .welcome-box p, .finish-box p { color: #e4d7c3; line-height: 1.6; }
+    .welcome-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 20px 0; }
+    .welcome-meta span { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--gold-light); font-size: 12px; }
+    .finish-screen[hidden], .welcome-screen[hidden] { display: none; }
+    .final-score { color: var(--gold); font: 700 54px "Kanit", sans-serif; }
+    .teacher-note { color: var(--muted) !important; font-size: 12px; }
+
+    @media (max-width: 760px) {
+      .app-header { min-height: 66px; padding: 9px 12px; }
+      .brand-mark { width: 38px; height: 38px; font-size: 20px; }
+      .brand p { font-size: 10px; }
+      .header-score { padding: 6px 9px; font-size: 12px; }
+      .viewer-shade { inset-block-start: 65px; }
+      .scene-label { top: 78px; left: 12px; padding: 9px 12px; }
+      .scene-label h2 { font-size: 19px; }
+      .scene-label p { display: none; }
+      .side-panel {
+        top: 137px;
+        right: 10px;
+        width: min(220px, calc(100vw - 20px));
+        max-height: 33vh;
+        padding: 10px;
+      }
+      .side-heading h3 { font-size: 14px; }
+      .station-list { gap: 4px; }
+      .station-btn { grid-template-columns: 27px 1fr auto; gap: 6px; padding: 6px; }
+      .station-number { width: 25px; height: 25px; }
+      .station-name { font-size: 11px; }
+      .side-actions { margin-top: 6px; }
+      .learning-card { left: 10px; bottom: 10px; max-height: 43vh; width: min(430px, calc(100vw - 20px)); padding: 13px; }
+      .learning-card h3 { font-size: 16px; }
+      .fact { font-size: 12px; }
+      details { margin: 5px 0 9px; font-size: 12px; }
+      .quiz h4 { font-size: 13px; }
+      .answer-btn { padding: 7px 9px; font-size: 12px; }
+    }
+    @media (max-width: 430px) {
+      .brand h1 { font-size: 14px; }
+      .brand p { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .side-panel { max-height: 29vh; }
+      .learning-card { max-height: 47vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <h1>เส้นทางธนบุรี 360°</h1>
+        <p>เกมทัวร์ประวัติศาสตร์ • ระดับชั้นมัธยมศึกษาปีที่ 2</p>
+      </div>
+    </div>
+    <div class="header-score" aria-live="polite">⭐ <span id="score">0</span> คะแนน</div>
+  </header>
+
+  <main>
+    <div id="viewer" role="img" aria-label="ภาพประกอบสถานที่ประวัติศาสตร์ ลากเพื่อหมุนมุมมอง"></div>
+    <div class="viewer-shade" aria-hidden="true"></div>
+    <section class="scene-label" aria-live="polite">
+      <small id="scene-kicker">สถานีที่ 1 จาก 6</small>
+      <h2 id="scene-heading">พระราชวังเดิม</h2>
+      <p>ลากภาพเพื่อหมุนมุมมอง • ใช้ปุ่มลูกศรเพื่อเปลี่ยนทิศทาง</p>
+    </section>
+
+    <aside class="side-panel" aria-label="แผนที่และความคืบหน้า">
+      <div class="side-heading">
+        <h3>🗺️ เส้นทางสำรวจ</h3>
+        <span id="progress-text">0/6 ผ่านแล้ว</span>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+      <nav class="station-list" id="station-list" aria-label="เลือกสถานี"></nav>
+      <div class="side-actions">
+        <button class="text-btn" id="sound-guide" type="button" aria-pressed="false">🔊 อ่านคำถาม</button>
+        <button class="text-btn" id="reset-game" type="button">เริ่มใหม่</button>
+      </div>
+    </aside>
+
+    <section class="learning-card" aria-labelledby="card-title">
+      <div class="card-topline">
+        <span class="badge">เกร็ดประวัติศาสตร์</span>
+        <span class="question-count" id="question-count">ภารกิจ 1/6</span>
+      </div>
+      <h3 id="card-title">พระราชวังเดิม</h3>
+      <p class="fact" id="fact-text"></p>
+      <details>
+        <summary>อ่านความสำคัญเพิ่มเติม</summary>
+        <p class="fact" id="importance-text"></p>
+      </details>
+      <div class="quiz">
+        <h4 id="question-text"></h4>
+        <div class="answers" id="answers" role="group" aria-labelledby="question-text"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+      </div>
+      <div class="card-footer">
+        <button class="next-btn" id="next-station" type="button" disabled>สถานีถัดไป →</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+    <div class="welcome-box">
+      <div class="welcome-emblem" aria-hidden="true">✦</div>
+      <h2 id="welcome-title">ย้อนเวลาไปกรุงธนบุรี</h2>
+      <p>ออกสำรวจ 6 สถานที่สำคัญ เรียนรู้เรื่องราวหลังการเสียกรุง แล้วตอบคำถามสะสมคะแนนให้ครบทุกสถานี</p>
+      <div class="welcome-meta"><span>⏱️ ประมาณ 10 นาที</span><span>🎯 6 ภารกิจ</span><span>📚 ม.2</span></div>
+      <button class="primary-btn" id="start-game" type="button">เริ่มออกเดินทาง</button>
+      <p class="teacher-note">เกมบันทึกความคืบหน้าไว้ในอุปกรณ์นี้โดยอัตโนมัติ</p>
+    </div>
+  </section>
+
+  <section class="finish-screen" id="finish-screen" hidden aria-labelledby="finish-title">
+    <div class="finish-box">
+      <div class="welcome-emblem" aria-hidden="true">🏆</div>
+      <h2 id="finish-title">ภารกิจสำเร็จ!</h2>
+      <p>คุณสำรวจครบทุกสถานีแล้ว</p>
+      <div class="final-score"><span id="final-score">0</span><small> / 60</small></div>
+      <p id="final-message"></p>
+      <button class="primary-btn" id="play-again" type="button">เล่นอีกครั้ง</button>
+      <p class="teacher-note">ชวนเพื่อนอภิปราย: ทำเลริมแม่น้ำช่วยให้กรุงธนบุรีฟื้นตัวได้อย่างไร?</p>
+    </div>
+  </section>
+
+  <script>
+    const stations = [
+      {
+        name: "พระราชวังเดิม",
+        image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=2400&h=1200&q=85",
+        fact: "พระราชวังกรุงธนบุรีตั้งอยู่ริมแม่น้ำเจ้าพระยาฝั่งตะวันตก ใกล้ป้อมวิไชยประสิทธิ์",
+        importance: "เป็นศูนย์กลางการปกครองและที่ประทับของสมเด็จพระเจ้าตากสินมหาราช ในช่วงที่กรุงธนบุรีเป็นราชธานีระหว่าง พ.ศ. 2310–2325",
+        question: "เหตุใดทำเลริมแม่น้ำจึงเหมาะกับการตั้งราชธานีในยุคนั้น?",
+        answers: ["ช่วยเดินทางและขนส่งเสบียงทางเรือได้สะดวก", "ทำให้ไม่ต้องติดต่อกับชุมชนอื่น", "เพราะบริเวณนั้นไม่มีผู้คนอาศัยอยู่"],
+        correct: 0,
+        explain: "แม่น้ำเป็นเส้นทางคมนาคมและลำเลียงเสบียงที่สำคัญ อีกทั้งช่วยเชื่อมต่อกับชุมชนต่าง ๆ"
+      },
+      {
+        name: "ป้อมวิไชยประสิทธิ์",
+        image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&h=1200&q=85",
+        fact: "ป้อมวิไชยประสิทธิ์ตั้งอยู่บริเวณปากแม่น้ำเจ้าพระยาฝั่งธนบุรี เป็นจุดยุทธศาสตร์ที่มองเห็นเส้นทางเรือ",
+        importance: "ป้อมและแนวป้องกันริมน้ำมีส่วนช่วยรักษาความปลอดภัยของราชธานี และเฝ้าระวังการเดินเรือเข้าออก",
+        question: "ป้อมที่ตั้งใกล้แม่น้ำช่วยกรุงธนบุรีได้อย่างไร?",
+        answers: ["ใช้เป็นที่เก็บผลผลิตทางการเกษตรเท่านั้น", "ช่วยเฝ้าระวังและป้องกันเส้นทางทางน้ำ", "ทำให้เรือทุกลำเดินทางได้เร็วขึ้น"],
+        correct: 1,
+        explain: "ตำแหน่งริมแม่น้ำช่วยให้ตรวจตราและป้องกันเส้นทางคมนาคมทางน้ำซึ่งสำคัญต่อเมือง"
+      },
+      {
+        name: "วัดอรุณราชวราราม",
+        image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=2400&h=1200&q=85",
+        fact: "วัดอรุณราชวราราม หรือวัดแจ้ง ตั้งอยู่ริมแม่น้ำเจ้าพระยาฝั่งธนบุรี เป็นพระอารามสำคัญในสมัยกรุงธนบุรี",
+        importance: "วัดและพระพุทธศาสนามีบทบาทต่อการฟื้นฟูบ้านเมืองและเป็นศูนย์รวมจิตใจของผู้คนหลังสงคราม",
+        question: "การฟื้นฟูวัดและพระพุทธศาสนามีความสำคัญต่อบ้านเมืองอย่างไร?",
+        answers: ["ช่วยสร้างขวัญกำลังใจและฟื้นฟูวัฒนธรรม", "ทำให้ต้องย้ายเมืองหลวงทันที", "มีผลเฉพาะต่อการค้ากับต่างประเทศ"],
+        correct: 0,
+        explain: "ศาสนาและวัดเป็นศูนย์รวมชุมชน ช่วยฟื้นฟูจิตใจและสืบสานวัฒนธรรมของผู้คน"
+      },
+      {
+        name: "ชุมชนและการค้าทางน้ำ",
+        image: "https://images.unsplash.com/photo-1523731407965-2430cd12f5e4?auto=format&fit=crop&w=2400&h=1200&q=85",
+        fact: "แม่น้ำและคลองเชื่อมโยงชุมชน ท่าเรือ และตลาด ผู้คนใช้เรือเดินทางและแลกเปลี่ยนสินค้า",
+        importance: "การค้าทางน้ำสนับสนุนการกระจายสินค้าและเชื่อมผู้คนหลายกลุ่ม ทำให้เมืองกลับมาคึกคักได้",
+        question: "เหตุใดการค้าทางน้ำจึงสำคัญต่อเศรษฐกิจธนบุรี?",
+        answers: ["เป็นเส้นทางขนส่งและแลกเปลี่ยนสินค้าที่สำคัญ", "ใช้เดินทางได้เฉพาะในฤดูหนาว", "ทำให้การค้ากับชุมชนอื่นหยุดลง"],
+        correct: 0,
+        explain: "ทางน้ำเป็นเส้นทางหลักในการขนส่งผู้คนและสินค้า ช่วยให้ตลาดและชุมชนเชื่อมถึงกัน"
+      },
+      {
+        name: "เศรษฐกิจและการคมนาคม",
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&h=1200&q=85",
+        fact: "หลังสงคราม บ้านเมืองต้องเร่งฟื้นฟูการเพาะปลูกและจัดหาอาหารให้ประชาชน",
+        importance: "การฟื้นฟูนา สวน และเส้นทางคมนาคมช่วยเพิ่มเสบียงและทำให้ผู้คนกลับมาดำเนินชีวิตได้",
+        question: "สิ่งใดช่วยให้ผู้คนมีอาหารและบ้านเมืองฟื้นตัวได้?",
+        answers: ["หยุดการเพาะปลูกเพื่อเก็บพื้นที่ไว้", "ฟื้นฟูเกษตรกรรมและเส้นทางขนส่ง", "ย้ายตลาดทั้งหมดออกจากเมือง"],
+        correct: 1,
+        explain: "การเพาะปลูกเพิ่มผลผลิตอาหาร ส่วนการคมนาคมช่วยกระจายเสบียงไปยังชุมชน"
+      },
+      {
+        name: "ความสัมพันธ์ระหว่างประเทศ",
+        image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=2400&h=1200&q=85",
+        fact: "กรุงธนบุรีติดต่อกับรัฐและผู้คนต่างแดน ทั้งด้านการทูตและการค้า โดยเฉพาะเครือข่ายการค้ากับจีน",
+        importance: "การติดต่อภายนอกช่วยฟื้นฟูการค้า จัดหาทรัพยากร และสร้างความสัมพันธ์ระหว่างอาณาจักร",
+        question: "ความสัมพันธ์กับต่างประเทศช่วยธนบุรีด้านใด?",
+        answers: ["ช่วยส่งเสริมการค้าและจัดหาทรัพยากร", "ทำให้ไม่ต้องฟื้นฟูเศรษฐกิจภายใน", "มีประโยชน์เฉพาะการเดินทางท่องเที่ยว"],
+        correct: 0,
+        explain: "การค้าและการทูตช่วยเปิดโอกาสทางเศรษฐกิจและเชื่อมโยงธนบุรีกับโลกภายนอก"
+      }
+    ];
+
+    const STORAGE_KEY = "thonburi-360-progress-v1";
+    let activeStation = 0;
+    let score = 0;
+    let completed = [];
+    let attempts = [];
+    let viewer;
+    let started = false;
+
+    const el = (id) => document.getElementById(id);
+    const loadProgress = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && Array.isArray(saved.completed) && Array.isArray(saved.attempts)) {
+          completed = saved.completed.filter((n) => Number.isInteger(n) && n >= 0 && n < stations.length);
+          attempts = stations.map((_, i) => Number.isInteger(saved.attempts[i]) ? saved.attempts[i] : 0);
+          score = Math.max(0, Math.min(60, Number(saved.score) || 0));
+          activeStation = Math.max(0, Math.min(stations.length - 1, Number(saved.activeStation) || 0));
+        }
+      } catch (error) {
+        console.warn("Could not restore saved game progress.", error);
+      }
+    };
+
+    const saveProgress = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ completed, attempts, score, activeStation }));
+      } catch (error) {
+        console.warn("Could not save game progress.", error);
+      }
+    };
+
+    function renderStationList() {
+      const nav = el("station-list");
+      nav.replaceChildren();
+      stations.forEach((station, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `station-btn${completed.includes(i) ? " is-done" : ""}`;
+        button.setAttribute("aria-current", i === activeStation ? "step" : "false");
+        button.setAttribute("aria-label", `สถานีที่ ${i + 1} ${station.name}${completed.includes(i) ? " ผ่านแล้ว" : ""}`);
+        const number = document.createElement("span");
+        number.className = "station-number";
+        number.textContent = completed.includes(i) ? "✓" : String(i + 1);
+        const name = document.createElement("span");
+        name.className = "station-name";
+        name.textContent = station.name;
+        const status = document.createElement("span");
+        status.className = "station-status";
+        status.textContent = completed.includes(i) ? "ผ่าน" : "";
+        button.append(number, name, status);
+        button.addEventListener("click", () => selectStation(i));
+        nav.append(button);
+      });
+      el("progress-text").textContent = `${completed.length}/6 ผ่านแล้ว`;
+      el("progress-bar").style.width = `${completed.length / stations.length * 100}%`;
+      el("score").textContent = String(score);
+    }
+
+    function renderQuestion() {
+      const station = stations[activeStation];
+      el("scene-kicker").textContent = `สถานีที่ ${activeStation + 1} จาก ${stations.length}`;
+      el("scene-heading").textContent = station.name;
+      el("card-title").textContent = station.name;
+      el("question-count").textContent = `ภารกิจ ${activeStation + 1}/${stations.length}`;
+      el("fact-text").textContent = station.fact;
+      el("importance-text").textContent = station.importance;
+      el("question-text").textContent = station.question;
+      el("feedback").textContent = "";
+      el("feedback").className = "feedback";
+      el("next-station").disabled = !completed.includes(activeStation);
+      const answers = el("answers");
+      answers.replaceChildren();
+      station.answers.forEach((answer, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer-btn";
+        button.textContent = `${["ก", "ข", "ค"][i]}. ${answer}`;
+        button.disabled = completed.includes(activeStation);
+        button.addEventListener("click", () => checkAnswer(i, button));
+        answers.append(button);
+      });
+      if (completed.includes(activeStation)) {
+        el("feedback").textContent = "ตอบภารกิจนี้ผ่านแล้ว สำรวจต่อได้เลย!";
+        el("feedback").classList.add("good");
+        answers.children[station.correct]?.classList.add("correct");
+      }
+      renderStationList();
+    }
+
+    function selectStation(index) {
+      activeStation = index;
+      saveProgress();
+      if (viewer) viewer.setPanorama(stations[index].image);
+      renderQuestion();
+    }
+
+    function checkAnswer(index, selectedButton) {
+      const station = stations[activeStation];
+      const answerButtons = [...el("answers").children];
+      attempts[activeStation] += 1;
+      if (index === station.correct) {
+        const points = attempts[activeStation] === 1 ? 10 : 5;
+        score += points;
+        completed.push(activeStation);
+        completed = [...new Set(completed)];
+        selectedButton.classList.add("correct");
+        el("feedback").textContent = `ถูกต้อง! +${points} คะแนน — ${station.explain}`;
+        el("feedback").classList.add("good");
+        answerButtons.forEach((button) => { button.disabled = true; });
+        el("next-station").disabled = false;
+        saveProgress();
+        renderStationList();
+      } else {
+        selectedButton.classList.add("incorrect");
+        selectedButton.disabled = true;
+        el("feedback").textContent = "ยังไม่ใช่ ลองพิจารณาเกร็ดความรู้แล้วเลือกอีกครั้งนะ";
+        el("feedback").classList.add("try-again");
+        saveProgress();
+      }
+    }
+
+    function finishGame() {
+      el("final-score").textContent = String(score);
+      el("final-message").textContent = score >= 50
+        ? "ยอดเยี่ยม! คุณเป็นนักสำรวจประวัติศาสตร์ธนบุรีระดับปรมาจารย์"
+        : score >= 30
+          ? "เก่งมาก! คุณเข้าใจบทบาทของกรุงธนบุรีได้ดี"
+          : "ทำได้ดี! ลองทบทวนเกร็ดความรู้แล้วเล่นอีกครั้งเพื่อเก็บคะแนนเพิ่ม";
+      el("finish-screen").hidden = false;
+      el("play-again").focus();
+    }
+
+    el("next-station").addEventListener("click", () => {
+      if (activeStation === stations.length - 1) finishGame();
+      else selectStation(activeStation + 1);
+    });
+    el("start-game").addEventListener("click", () => {
+      started = true;
+      el("welcome-screen").hidden = true;
+      el("station-list").querySelectorAll("button")[activeStation]?.focus();
+    });
+    el("play-again").addEventListener("click", () => {
+      completed = [];
+      attempts = stations.map(() => 0);
+      score = 0;
+      activeStation = 0;
+      saveProgress();
+      el("finish-screen").hidden = true;
+      selectStation(0);
+    });
+    el("reset-game").addEventListener("click", () => {
+      if (!window.confirm("เริ่มเกมใหม่และลบคะแนนที่บันทึกไว้หรือไม่?")) return;
+      completed = [];
+      attempts = stations.map(() => 0);
+      score = 0;
+      activeStation = 0;
+      saveProgress();
+      el("finish-screen").hidden = true;
+      selectStation(0);
+    });
+    el("sound-guide").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        el("feedback").textContent = "อุปกรณ์นี้ยังไม่รองรับการอ่านออกเสียง";
+        return;
+      }
+      const button = el("sound-guide");
+      if (speechSynthesis.speaking) {
+        speechSynthesis.cancel();
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = "🔊 อ่านคำถาม";
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(`${stations[activeStation].name}. ${stations[activeStation].question}`);
+      utterance.lang = "th-TH";
+      utterance.onend = () => {
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = "🔊 อ่านคำถาม";
+      };
+      utterance.onerror = () => {
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = "🔊 อ่านคำถาม";
+      };
+      speechSynthesis.speak(utterance);
+      button.setAttribute("aria-pressed", "true");
+      button.textContent = "⏹ หยุดอ่าน";
+    });
+
+    loadProgress();
+    renderQuestion();
+    const startViewer = () => {
+      if (!window.pannellum) {
+        el("viewer").setAttribute("aria-label", "ภาพประกอบสถานที่ไม่สามารถโหลดได้ แต่เกมยังเล่นต่อได้");
+        return;
+      }
+      viewer = pannellum.viewer("viewer", {
+        type: "equirectangular",
+        panorama: stations[activeStation].image,
+        autoLoad: true,
+        showZoomCtrl: true,
+        showFullscreenCtrl: true,
+        compass: false,
+        yaw: 0,
+        pitch: 0,
+        hfov: 105,
+        haov: 360,
+        vaov: 180
+      });
+    };
+    if (window.pannellum) startViewer();
+    else window.addEventListener("load", startViewer, { once: true });
+
+    window.addEventListener("beforeunload", () => {
+      if (started && "speechSynthesis" in window) speechSynthesis.cancel();
+    });
+  </script>
+</body>
+</html>

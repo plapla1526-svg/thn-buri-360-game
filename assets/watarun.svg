@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1200" viewBox="0 0 2400 1200">
+  <title>ภาพประกอบวัดอรุณราชวรารามริมแม่น้ำ</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6c98a9"/><stop offset="1" stop-color="#f3c887"/></linearGradient>
+    <linearGradient id="river" x2="0" y2="1"><stop stop-color="#50888d"/><stop offset="1" stop-color="#163e4d"/></linearGradient>
+  </defs>
+  <rect width="2400" height="1200" fill="url(#sky)"/>
+  <circle cx="1820" cy="220" r="112" fill="#ffe4ae" opacity=".8"/>
+  <path d="M0 650 Q440 530 820 650 T1600 620 T2400 650 V900 H0Z" fill="#52715f"/>
+  <path d="M0 720 Q520 640 1000 720 T1900 700 T2400 725 V1200 H0Z" fill="url(#river)"/>
+  <g fill="#f3dfb2" stroke="#a9784c" stroke-width="14">
+    <path d="M1040 440h320v460h-320z"/>
+    <path d="M1000 470l200-400 200 400-65 25-135-300-140 300z" fill="#d9c18e"/>
+    <path d="M1100 420l100-290 100 290z" fill="#d7ae69"/>
+    <path d="M780 700h170v200H780zM1450 700h170v200h-170z"/>
+    <path d="M740 700l125-150 130 150zM1410 700l125-150 130 150z" fill="#a85a40"/>
+  </g>
+  <g fill="#b1794f"><path d="M1160 560h80v95h-80zM1160 710h80v95h-80z"/><path d="M830 760h55v100h-55zM1500 760h55v100h-55z"/></g>
+  <path d="M0 1020q300-60 600 0t600 0 600 0 600 0v180H0z" fill="#204b52" opacity=".82"/>
+  <text x="120" y="1100" fill="#fff1d2" font-family="sans-serif" font-size="38">ภาพวาดประกอบ • วัดอรุณราชวราราม</text>
+</svg>

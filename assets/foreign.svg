@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1200" viewBox="0 0 2400 1200">
+  <title>ภาพประกอบเรือสำเภาและการติดต่อค้าขายต่างประเทศ</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#667f9d"/><stop offset="1" stop-color="#e2aa79"/></linearGradient>
+    <linearGradient id="river" x2="0" y2="1"><stop stop-color="#507a83"/><stop offset="1" stop-color="#16394a"/></linearGradient>
+  </defs>
+  <rect width="2400" height="1200" fill="url(#sky)"/>
+  <circle cx="430" cy="230" r="105" fill="#ffe0a2" opacity=".8"/>
+  <path d="M0 650 Q430 555 860 650 T1720 630 T2400 655 V900 H0Z" fill="#4f695a"/>
+  <path d="M0 720 Q500 640 1000 720 T1900 705 T2400 730 V1200 H0Z" fill="url(#river)"/>
+  <g stroke="#4b3127" stroke-width="15" fill="#6a4631">
+    <path d="M500 755h30v290h-30z"/><path d="M820 755h30v290h-30z"/><path d="M1140 755h30v290h-30z"/>
+    <path d="M530 790q350 170 700 0l-100 180H650z"/>
+  </g>
+  <g fill="#f3dfb8" stroke="#8f6344" stroke-width="12">
+    <path d="M565 760l240-440v430z"/>
+    <path d="M855 760l130-540v535z"/>
+    <path d="M1010 760l220-420v410z"/>
+  </g>
+  <g stroke="#bf8e52" stroke-width="10">
+    <path d="M590 610l205 0M640 520l155 0M690 430l105 0M875 600h100M895 475h80M1040 610h160M1090 520h110M1140 430h60"/>
+  </g>
+  <g fill="#584033">
+    <path d="M1760 620h240v220h-240z"/><path d="M1730 630l150-135 155 135-35 28-120-90-120 90z" fill="#a45239"/>
+  </g>
+  <path d="M0 1080q350-55 700 0t700 0 1000 0v120H0z" fill="#204b52" opacity=".8"/>
+  <text x="120" y="1140" fill="#fff1d2" font-family="sans-serif" font-size="38">ภาพวาดประกอบ • เรือสำเภาและเครือข่ายการค้าระหว่างประเทศ</text>
+</svg>

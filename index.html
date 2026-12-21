@@ -8,9 +8,6 @@
   <title>เส้นทางธนบุรี 360° | เกมเรียนรู้ประวัติศาสตร์</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js" defer></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -33,7 +30,7 @@
       min-height: 100vh;
       background: var(--ink);
       color: var(--paper);
-      font-family: "Sarabun", sans-serif;
+      font-family: Tahoma, sans-serif;
     }
     button { font: inherit; }
     button:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
@@ -81,11 +78,20 @@
     #viewer {
       position: fixed;
       inset: 0;
+      overflow: hidden;
       background:
         radial-gradient(ellipse at 50% 70%, rgba(196, 128, 62, .35), transparent 50%),
         linear-gradient(145deg, #5d4431, #213a42 55%, #172221);
     }
     #viewer .pnlm-container { background-color: #211710; }
+    .scene-fallback {
+      position: absolute;
+      z-index: 15;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     .viewer-shade {
       position: fixed;
       z-index: 2;
@@ -384,7 +390,7 @@
     const stations = [
       {
         name: "พระราชวังเดิม",
-        image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=2400&h=1200&q=85",
+        image: "./assets/palace.svg",
         fact: "พระราชวังกรุงธนบุรีตั้งอยู่ริมแม่น้ำเจ้าพระยาฝั่งตะวันตก ใกล้ป้อมวิไชยประสิทธิ์",
         importance: "เป็นศูนย์กลางการปกครองและที่ประทับของสมเด็จพระเจ้าตากสินมหาราช ในช่วงที่กรุงธนบุรีเป็นราชธานีระหว่าง พ.ศ. 2310–2325",
         question: "เหตุใดทำเลริมแม่น้ำจึงเหมาะกับการตั้งราชธานีในยุคนั้น?",
@@ -394,7 +400,7 @@
       },
       {
         name: "ป้อมวิไชยประสิทธิ์",
-        image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&h=1200&q=85",
+        image: "./assets/fort.svg",
         fact: "ป้อมวิไชยประสิทธิ์ตั้งอยู่บริเวณปากแม่น้ำเจ้าพระยาฝั่งธนบุรี เป็นจุดยุทธศาสตร์ที่มองเห็นเส้นทางเรือ",
         importance: "ป้อมและแนวป้องกันริมน้ำมีส่วนช่วยรักษาความปลอดภัยของราชธานี และเฝ้าระวังการเดินเรือเข้าออก",
         question: "ป้อมที่ตั้งใกล้แม่น้ำช่วยกรุงธนบุรีได้อย่างไร?",
@@ -404,7 +410,7 @@
       },
       {
         name: "วัดอรุณราชวราราม",
-        image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=2400&h=1200&q=85",
+        image: "./assets/watarun.svg",
         fact: "วัดอรุณราชวราราม หรือวัดแจ้ง ตั้งอยู่ริมแม่น้ำเจ้าพระยาฝั่งธนบุรี เป็นพระอารามสำคัญในสมัยกรุงธนบุรี",
         importance: "วัดและพระพุทธศาสนามีบทบาทต่อการฟื้นฟูบ้านเมืองและเป็นศูนย์รวมจิตใจของผู้คนหลังสงคราม",
         question: "การฟื้นฟูวัดและพระพุทธศาสนามีความสำคัญต่อบ้านเมืองอย่างไร?",
@@ -414,7 +420,7 @@
       },
       {
         name: "ชุมชนและการค้าทางน้ำ",
-        image: "https://images.unsplash.com/photo-1523731407965-2430cd12f5e4?auto=format&fit=crop&w=2400&h=1200&q=85",
+        image: "./assets/trade.svg",
         fact: "แม่น้ำและคลองเชื่อมโยงชุมชน ท่าเรือ และตลาด ผู้คนใช้เรือเดินทางและแลกเปลี่ยนสินค้า",
         importance: "การค้าทางน้ำสนับสนุนการกระจายสินค้าและเชื่อมผู้คนหลายกลุ่ม ทำให้เมืองกลับมาคึกคักได้",
         question: "เหตุใดการค้าทางน้ำจึงสำคัญต่อเศรษฐกิจธนบุรี?",
@@ -424,7 +430,7 @@
       },
       {
         name: "เศรษฐกิจและการคมนาคม",
-        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&h=1200&q=85",
+        image: "./assets/economy.svg",
         fact: "หลังสงคราม บ้านเมืองต้องเร่งฟื้นฟูการเพาะปลูกและจัดหาอาหารให้ประชาชน",
         importance: "การฟื้นฟูนา สวน และเส้นทางคมนาคมช่วยเพิ่มเสบียงและทำให้ผู้คนกลับมาดำเนินชีวิตได้",
         question: "สิ่งใดช่วยให้ผู้คนมีอาหารและบ้านเมืองฟื้นตัวได้?",
@@ -434,7 +440,7 @@
       },
       {
         name: "ความสัมพันธ์ระหว่างประเทศ",
-        image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=2400&h=1200&q=85",
+        image: "./assets/foreign.svg",
         fact: "กรุงธนบุรีติดต่อกับรัฐและผู้คนต่างแดน ทั้งด้านการทูตและการค้า โดยเฉพาะเครือข่ายการค้ากับจีน",
         importance: "การติดต่อภายนอกช่วยฟื้นฟูการค้า จัดหาทรัพยากร และสร้างความสัมพันธ์ระหว่างอาณาจักร",
         question: "ความสัมพันธ์กับต่างประเทศช่วยธนบุรีด้านใด?",
@@ -454,6 +460,17 @@
     let advanceTimer = null;
 
     const el = (id) => document.getElementById(id);
+    function showSceneFallback() {
+      let image = el("viewer").querySelector(".scene-fallback");
+      if (!image) {
+        image = document.createElement("img");
+        image.className = "scene-fallback";
+        el("viewer").append(image);
+      }
+      image.src = stations[activeStation].image;
+      image.alt = `ภาพประกอบ ${stations[activeStation].name}`;
+    }
+
     const loadProgress = () => {
       completed = [];
       attempts = stations.map(() => 0);
@@ -548,7 +565,10 @@
       }
       activeStation = index;
       saveProgress();
+      const fallback = el("viewer").querySelector(".scene-fallback");
+      if (fallback) fallback.remove();
       if (viewer) viewer.setPanorama(stations[index].image);
+      else showSceneFallback();
       renderQuestion();
     }
 
@@ -662,7 +682,7 @@
     renderQuestion();
     const startViewer = () => {
       if (!window.pannellum) {
-        el("viewer").setAttribute("aria-label", "ภาพประกอบสถานที่ไม่สามารถโหลดได้ แต่เกมยังเล่นต่อได้");
+        showSceneFallback();
         return;
       }
       viewer = pannellum.viewer("viewer", {
@@ -677,6 +697,10 @@
         hfov: 105,
         haov: 360,
         vaov: 180
+      });
+      viewer.on("error", (error) => {
+        console.error("โหลดภาพพาโนรามาไม่สำเร็จ จะแสดงภาพประกอบแทน", error);
+        showSceneFallback();
       });
     };
     if (window.pannellum) startViewer();

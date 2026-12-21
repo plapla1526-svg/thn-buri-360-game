@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1200" viewBox="0 0 2400 1200">
+  <title>ภาพประกอบชุมชนและการค้าทางน้ำ</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6d9fac"/><stop offset="1" stop-color="#f4c27f"/></linearGradient>
+    <linearGradient id="river" x2="0" y2="1"><stop stop-color="#4c858c"/><stop offset="1" stop-color="#123b4a"/></linearGradient>
+  </defs>
+  <rect width="2400" height="1200" fill="url(#sky)"/>
+  <circle cx="2050" cy="230" r="112" fill="#ffe4a8" opacity=".8"/>
+  <path d="M0 620 Q500 520 900 620 T1700 610 T2400 630 V850 H0Z" fill="#516b51"/>
+  <path d="M0 680 Q520 630 1000 690 T1850 675 T2400 700 V1200 H0Z" fill="url(#river)"/>
+  <g stroke="#4a3024" stroke-width="14">
+    <path d="M180 550h330v230H180z" fill="#c88a56"/><path d="M145 560l200-170 200 170-45 32-155-120-160 120z" fill="#9d4e39"/>
+    <path d="M620 590h280v200H620z" fill="#d8a065"/><path d="M590 600l170-140 170 140-40 28-130-100-135 100z" fill="#a9573d"/>
+    <path d="M1690 560h370v230h-370z" fill="#c58b58"/><path d="M1650 570l220-180 220 180-45 30-175-125-175 125z" fill="#994e38"/>
+  </g>
+  <g stroke="#5b3928" stroke-width="13" fill="#e1b467">
+    <path d="M260 780v100M430 780v100M680 790v90M830 790v90M1760 790v90M1980 790v90"/>
+  </g>
+  <g fill="#573b2b" stroke="#f1c575" stroke-width="10">
+    <path d="M430 940q180 75 360 0l-50 70H480z"/>
+    <path d="M1130 920q210 90 420 0l-60 82h-300z"/>
+    <path d="M1170 610v305M1190 625l210 230h-210z" fill="#f5e3b8"/>
+    <path d="M620 635v150M640 645l145 130H640z" fill="#f1dfb5"/>
+  </g>
+  <path d="M0 1070q300-50 600 0t600 0 600 0 600 0v130H0z" fill="#204b52" opacity=".8"/>
+  <text x="120" y="1130" fill="#fff1d2" font-family="sans-serif" font-size="38">ภาพวาดประกอบ • ตลาดและเรือค้าขายในชุมชนริมน้ำ</text>
+</svg>

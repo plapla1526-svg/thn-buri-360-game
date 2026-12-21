@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1200" viewBox="0 0 2400 1200">
+  <title>ภาพประกอบป้อมปราการริมแม่น้ำ</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7699a5"/><stop offset="1" stop-color="#eab779"/></linearGradient>
+    <linearGradient id="river" x2="0" y2="1"><stop stop-color="#55888a"/><stop offset="1" stop-color="#193f4d"/></linearGradient>
+  </defs>
+  <rect width="2400" height="1200" fill="url(#sky)"/>
+  <circle cx="430" cy="250" r="105" fill="#ffe1a0" opacity=".8"/>
+  <path d="M0 650 Q400 570 800 640 T1600 620 T2400 650 V900 H0Z" fill="#61705b"/>
+  <path d="M0 730 Q500 650 1000 730 T1900 720 T2400 735 V1200 H0Z" fill="url(#river)"/>
+  <g fill="#80533d" stroke="#e1ae67" stroke-width="15">
+    <path d="M320 570h1680v330H320z"/>
+    <path d="M280 580h190v-130h120v130h220v-130h130v130h220v-130h130v130h220v-130h130v130h210v-130h130v130h110v320H280z"/>
+    <path d="M450 570a190 190 0 0 1 380 0v330H450z"/>
+    <path d="M1530 570a190 190 0 0 1 380 0v330h-380z"/>
+  </g>
+  <g fill="#37281f">
+    <path d="M540 690h205v210H540zM1605 690h205v210h-205z"/>
+    <path d="M1035 660h340v240h-340z"/>
+  </g>
+  <path d="M0 1030q280-55 560 0t560 0 560 0 720 0v170H0z" fill="#214d55" opacity=".85"/>
+  <g fill="#eac15e"><circle cx="645" cy="540" r="18"/><circle cx="1720" cy="540" r="18"/><circle cx="1200" cy="628" r="18"/></g>
+  <text x="120" y="1100" fill="#fff1d2" font-family="sans-serif" font-size="38">ภาพวาดประกอบ • ป้อมป้องกันเส้นทางทางน้ำ</text>
+</svg>

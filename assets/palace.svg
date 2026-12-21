@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1200" viewBox="0 0 2400 1200">
+  <title>ภาพประกอบพระราชวังเดิมริมแม่น้ำ</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6e9db0"/><stop offset="1" stop-color="#f2c27c"/></linearGradient>
+    <linearGradient id="river" x2="0" y2="1"><stop stop-color="#477d83"/><stop offset="1" stop-color="#173f4a"/></linearGradient>
+  </defs>
+  <rect width="2400" height="1200" fill="url(#sky)"/>
+  <circle cx="1920" cy="230" r="115" fill="#ffe2a0" opacity=".8"/>
+  <path d="M0 620 Q420 500 800 630 T1600 600 T2400 620 V900 H0Z" fill="#456552"/>
+  <path d="M0 700 Q480 630 900 705 T1700 685 T2400 710 V1200 H0Z" fill="url(#river)"/>
+  <g fill="#4c3025" stroke="#d7a348" stroke-width="15">
+    <path d="M300 620h570v270H300z"/>
+    <path d="M260 630l320-210 330 210-45 35-285-160-275 160z" fill="#9d5138"/>
+    <path d="M930 570h520v320H930z"/>
+    <path d="M885 580l300-205 310 205-45 35-265-160-260 160z" fill="#aa5a3d"/>
+    <path d="M1510 640h450v250h-450z"/>
+    <path d="M1475 650l250-165 270 165-35 30-235-130-215 130z" fill="#985039"/>
+  </g>
+  <g fill="#eac15e">
+    <path d="M563 422l18-80 20 80zM1172 380l17-92 22 92zM1722 486l15-78 20 78z"/>
+    <path d="M375 710h95v180h-95zM520 710h95v180h-95zM1050 670h100v220h-100zM1260 670h100v220h-100zM1620 710h90v180h-90zM1780 710h90v180h-90z" fill="#d2a35a"/>
+  </g>
+  <path d="M0 1010q300-60 600 0t600 0 600 0 600 0v190H0z" fill="#204b52" opacity=".8"/>
+  <text x="120" y="1100" fill="#fff1d2" font-family="sans-serif" font-size="38">ภาพวาดประกอบ • พระราชวังเดิมและแม่น้ำเจ้าพระยา</text>
+</svg>

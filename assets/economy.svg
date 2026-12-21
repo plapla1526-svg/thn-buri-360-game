@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1200" viewBox="0 0 2400 1200">
+  <title>ภาพประกอบพื้นที่เกษตรและการคมนาคม</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6d9fa1"/><stop offset="1" stop-color="#f5d08c"/></linearGradient>
+    <linearGradient id="field" x2="0" y2="1"><stop stop-color="#6d9a64"/><stop offset="1" stop-color="#b6a85b"/></linearGradient>
+  </defs>
+  <rect width="2400" height="1200" fill="url(#sky)"/>
+  <circle cx="1930" cy="210" r="112" fill="#ffe2a1" opacity=".85"/>
+  <path d="M0 590 Q460 500 900 610 T1700 580 T2400 600 V1200 H0Z" fill="url(#field)"/>
+  <path d="M0 760 Q450 650 900 760 T1800 750 T2400 770" fill="none" stroke="#d7c66e" stroke-width="20"/>
+  <path d="M0 930 Q500 810 1000 930 T2000 920 T2400 940" fill="none" stroke="#d7c66e" stroke-width="18"/>
+  <path d="M0 1080 Q450 970 900 1080 T1800 1060 T2400 1090" fill="none" stroke="#d7c66e" stroke-width="16"/>
+  <g fill="#426245">
+    <path d="M250 600h300v215H250z"/><path d="M220 610l180-150 190 150-40 28-150-100-145 100z" fill="#9f583b"/>
+    <path d="M1740 610h70v220h-70z"/><path d="M1775 620q-130-130-190-65 70 0 160 110-50-150 60-195-50 85-30 150 70-160 160-105-100 35-145 150 110-110 195-50-105-10-190 100z"/>
+  </g>
+  <path d="M0 1120q300-50 600 0t600 0 600 0 600 0v80H0z" fill="#275b5a"/>
+  <text x="120" y="1155" fill="#fff1d2" font-family="sans-serif" font-size="38">ภาพวาดประกอบ • พื้นที่เพาะปลูกและเส้นทางขนส่ง</text>
+</svg>
